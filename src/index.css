@@ -1,0 +1,72 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Outfit:wght@200;300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cinzel", "Playfair Display", Georgia, serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --color-brand-burgundy: #600010;  /* Royal Burgundy */
+  --color-brand-wine: #722f37;       /* Wine Red */
+  --color-brand-gold: #d4af37;       /* Antique Zari Gold */
+  --color-brand-gold-light: #e5c158; /* Shiny Gold */
+  --color-brand-cream: #fbf9f4;      /* Traditional warm cream */
+  --color-brand-emerald: #0b3c37;    /* Deep Emerald */
+  --color-brand-emerald-light: #0f5257; /* Accent Teal */
+  --color-brand-charcoal: #1b1918;   /* Luxurious Charcoal */
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fbf9f4;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #600010;
+}
+
+body {
+  background-color: #fbf9f4;
+  color: #1b1918;
+  font-family: "Outfit", sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Cinzel", serif;
+  letter-spacing: 0.05em;
+}
+
+/* Gold Gradient helpers */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #b38728 0%, #fbf5b7 50%, #daaf37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #b38728 0%, #fbf5b7 50%, #daaf37 100%);
+}
+
+.border-gold-gradient {
+  border-image: linear-gradient(135deg, #b38728 0%, #fbf5b7 50%, #daaf37 100%) 1;
+}
+
+/* Glassmorphism utility */
+.glass-effect {
+  background: rgba(251, 249, 244, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-dark-effect {
+  background: rgba(27, 25, 24, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
