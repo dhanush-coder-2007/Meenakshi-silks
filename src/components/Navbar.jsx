@@ -10,7 +10,7 @@ import LoginForm from './LoginForm';
 
 export default function Navbar() {
   const { getCartCount, cartItems, getSubtotal, removeFromCart, addToCart } = useCart();
-  const { user, loginAsAdmin, logout, isAdmin } = useAuth();
+  const { user, loginAsAdmin, logout, isAdmin, isCustomer } = useAuth();
   const { wishlistItems, toggleWishlist, getWishlistCount } = useWishlist();
   
   const navigate = useNavigate();
@@ -37,6 +37,13 @@ export default function Navbar() {
       loginAsAdmin();
       navigate('/admin');
     }
+  };
+
+  const handleLogout = async () => {
+    setIsUserDropdownOpen(false);
+    setIsMobileMenuOpen(false);
+    await logout();
+    navigate('/');
   };
 
   const handleSearchSubmit = (e) => {
@@ -263,6 +270,26 @@ export default function Navbar() {
                           </span>
                         </div>
                         <div className="py-1">
+                          {isCustomer && !isAdmin && (
+                            <>
+                              <Link
+                                to="/account"
+                                onClick={() => setIsUserDropdownOpen(false)}
+                                className="w-full text-left px-4 py-2 text-sm text-brand-charcoal hover:bg-brand-cream hover:text-brand-burgundy font-medium flex items-center space-x-2"
+                              >
+                                <User className="h-4 w-4 text-brand-gold" />
+                                <span>My Account</span>
+                              </Link>
+                              <Link
+                                to="/orders"
+                                onClick={() => setIsUserDropdownOpen(false)}
+                                className="w-full text-left px-4 py-2 text-sm text-brand-charcoal hover:bg-brand-cream hover:text-brand-burgundy font-medium flex items-center space-x-2"
+                              >
+                                <ShoppingBag className="h-4 w-4 text-brand-gold" />
+                                <span>My Orders</span>
+                              </Link>
+                            </>
+                          )}
                           <button
                             onClick={handleToggleAdmin}
                             className="w-full text-left px-4 py-2 text-sm text-brand-charcoal hover:bg-brand-cream hover:text-brand-burgundy font-medium flex items-center space-x-2 cursor-pointer"
@@ -280,10 +307,7 @@ export default function Navbar() {
                             )}
                           </button>
                           <button
-                            onClick={() => {
-                              setIsUserDropdownOpen(false);
-                              logout();
-                            }}
+                            onClick={handleLogout}
                             className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-brand-cream font-medium flex items-center space-x-2 cursor-pointer"
                           >
                             <span>Logout</span>
@@ -437,7 +461,7 @@ export default function Navbar() {
 
       {/* 6. ACCOUNT LOGIN MODAL */}
       <AnimatePresence>
-        {isLoginModalOpen && (
+        {isLoginModalOpen && !isCustomer && (
           <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
             <motion.div
               initial={{ opacity: 0 }}
@@ -460,7 +484,7 @@ export default function Navbar() {
                 <X className="h-5 w-5" />
               </button>
 
-              <LoginForm />
+              <LoginForm redirectTo="/account" />
 
               {/* Demo Admin Quick Access */}
               <div className="mt-5 pt-3 border-t text-center">
@@ -527,6 +551,24 @@ export default function Navbar() {
                       <User className="h-4 w-4 text-brand-gold" />
                       <span className="text-xs font-semibold text-brand-charcoal truncate">{user.name}</span>
                     </div>
+                    {isCustomer && !isAdmin && (
+                      <div className="grid grid-cols-2 gap-2">
+                        <Link
+                          to="/account"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className="text-center py-2 border border-brand-gold/40 text-brand-charcoal hover:border-brand-burgundy hover:text-brand-burgundy rounded text-xs font-semibold uppercase tracking-wider transition-colors"
+                        >
+                          My Account
+                        </Link>
+                        <Link
+                          to="/orders"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className="text-center py-2 border border-brand-gold/40 text-brand-charcoal hover:border-brand-burgundy hover:text-brand-burgundy rounded text-xs font-semibold uppercase tracking-wider transition-colors"
+                        >
+                          My Orders
+                        </Link>
+                      </div>
+                    )}
                     <button
                       onClick={() => {
                         setIsMobileMenuOpen(false);
@@ -537,10 +579,7 @@ export default function Navbar() {
                       {isAdmin ? "Go to Customer Store" : "Go to Admin Panel"}
                     </button>
                     <button
-                      onClick={() => {
-                        setIsMobileMenuOpen(false);
-                        logout();
-                      }}
+                      onClick={handleLogout}
                       className="w-full text-center py-2 border border-slate-300 text-slate-500 rounded text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
                     >
                       Logout

@@ -1,9 +1,22 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import LoginForm from '../components/LoginForm';
 import { Sparkles, ArrowLeft } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 export default function Login() {
+  const { isCustomer, authLoading } = useAuth();
+  const location = useLocation();
+
+  const fromLocation = location.state?.from;
+  const redirectTo = fromLocation?.pathname
+    ? `${fromLocation.pathname}${fromLocation.search || ''}`
+    : '/account';
+
+  if (!authLoading && isCustomer) {
+    return <Navigate to={redirectTo} replace />;
+  }
+
   return (
     <div className="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-brand-cream/30">
       <div className="max-w-md w-full space-y-6">
@@ -35,7 +48,7 @@ export default function Login() {
           </div>
 
           {/* Login Form Component */}
-          <LoginForm />
+          <LoginForm redirectTo={redirectTo} />
 
           {/* Luxury Banner */}
           <div className="mt-8 pt-4 border-t border-brand-gold/10 text-center">

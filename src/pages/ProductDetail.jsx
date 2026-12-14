@@ -4,7 +4,7 @@ import { PRODUCTS } from '../data/mockData';
 import { useCart } from '../context/CartContext';
 import ProductCard from '../components/ProductCard';
 import { Star, ShieldCheck, Heart, RotateCcw, Truck, Award, Check, Plus, Minus, ArrowLeft } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 
 export default function ProductDetail() {
   const { id } = useParams();

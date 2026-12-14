@@ -75,12 +75,18 @@ export default function Home() {
             <p className="text-brand-cream/80 text-sm sm:text-base font-light leading-relaxed max-w-lg">
               Explore handloomed mulberry silk Kanjeevarams, legacy Varanasi georgettes, and bespoke bridal lehengas crafted for the modern Indian woman.
             </p>
-            <div className="pt-4">
+            <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link
                 to="/shop?category=women"
                 className="px-8 py-4 bg-brand-gold hover:bg-brand-gold-light text-brand-charcoal font-bold uppercase tracking-wider text-xs rounded transition-all duration-300 shadow-lg text-center inline-block cursor-pointer"
               >
                 Shop Women's Collection
+              </Link>
+              <Link
+                to="/shop?new=true"
+                className="px-7 py-4 border border-brand-gold/60 bg-black/30 hover:bg-brand-gold/20 text-brand-cream font-bold uppercase tracking-wider text-xs rounded transition-all duration-300 text-center inline-block cursor-pointer"
+              >
+                Explore New Arrivals
               </Link>
             </div>
           </motion.div>

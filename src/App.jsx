@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { WishlistProvider } from './context/WishlistContext';
@@ -16,11 +16,14 @@ import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
 import OrderSuccess from './pages/OrderSuccess';
 import Login from './pages/Login';
+import AuthCallback from './pages/AuthCallback';
+import Account from './pages/Account';
+import Orders from './pages/Orders';
 
 // Admin Pages
 import Dashboard from './admin/Dashboard';
 import Products from './admin/Products';
-import Orders from './admin/Orders';
+import OrdersAdmin from './admin/Orders';
 
 // Simple Route Guard to demo roles
 function AdminRoute({ children }) {
@@ -30,6 +33,28 @@ function AdminRoute({ children }) {
     return <Navigate to="/" replace />;
   }
   return <AdminLayout>{children}</AdminLayout>;
+}
+
+// Route Guard for Supabase-authenticated customers
+function CustomerRoute({ children }) {
+  const { isCustomer, authLoading } = useAuth();
+  const location = useLocation();
+
+  if (authLoading) {
+    return (
+      <MainLayout>
+        <div className="min-h-[60vh] flex items-center justify-center">
+          <div className="h-8 w-8 rounded-full border-2 border-brand-gold border-t-brand-burgundy animate-spin" />
+        </div>
+      </MainLayout>
+    );
+  }
+
+  if (!isCustomer) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  return <MainLayout>{children}</MainLayout>;
 }
 
 export default function App() {
@@ -96,6 +121,30 @@ export default function App() {
                   </MainLayout>
                 }
               />
+              <Route
+                path="/auth/callback"
+                element={
+                  <MainLayout>
+                    <AuthCallback />
+                  </MainLayout>
+                }
+              />
+              <Route
+                path="/account"
+                element={
+                  <CustomerRoute>
+                    <Account />
+                  </CustomerRoute>
+                }
+              />
+              <Route
+                path="/orders"
+                element={
+                  <CustomerRoute>
+                    <Orders />
+                  </CustomerRoute>
+                }
+              />
 
               {/* Admin Dashboard routes protected by role checks */}
               <Route
@@ -118,7 +167,7 @@ export default function App() {
                 path="/admin/orders"
                 element={
                   <AdminRoute>
-                    <Orders />
+                    <OrdersAdmin />
                   </AdminRoute>
                 }
               />
